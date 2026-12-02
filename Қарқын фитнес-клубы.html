@@ -1,0 +1,704 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Қарқын фитнес-клубы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* Layout: left-aligned editorial column; hero = headline + live "today" panel; calculator = controls + sticky result; schedule = day tabs + class rows; trial = pitch + form. */
+:root {
+  --bg: #f1f5f4;
+  --surface: #ffffff;
+  --surface-2: #e4edec;
+  --fg: #0f2227;
+  --muted: #4d6469;
+  --line: #cbdad9;
+  --brand: #0b5560;
+  --brand-ink: #ffffff;
+  --accent: #ff5a36;
+  --accent-ink: #1d0b06;
+  --warn-bg: #ffecc7;
+  --warn-fg: #6b4300;
+  --ok-bg: #d6f1e3;
+  --ok-fg: #0d5a35;
+  --err: #b3261e;
+  --font-display: 'Unbounded', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1a1e;
+    --surface: #12272c;
+    --surface-2: #1a353b;
+    --fg: #e8f1f0;
+    --muted: #9bb2b5;
+    --line: #28464c;
+    --brand: #5cc2cb;
+    --brand-ink: #04242a;
+    --accent: #ff7a59;
+    --accent-ink: #1d0b06;
+    --warn-bg: #4a3610;
+    --warn-fg: #ffd98a;
+    --ok-bg: #12402b;
+    --ok-fg: #9be3bb;
+    --err: #ff8f86;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1a1e;
+  --surface: #12272c;
+  --surface-2: #1a353b;
+  --fg: #e8f1f0;
+  --muted: #9bb2b5;
+  --line: #28464c;
+  --brand: #5cc2cb;
+  --brand-ink: #04242a;
+  --accent: #ff7a59;
+  --accent-ink: #1d0b06;
+  --warn-bg: #4a3610;
+  --warn-fg: #ffd98a;
+  --ok-bg: #12402b;
+  --ok-fg: #9be3bb;
+  --err: #ff8f86;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 1120px; margin-inline: auto; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.logo svg { width: 36px; height: 36px; flex: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 700; font-size: .95rem; }
+.nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--accent); }
+
+/* Buttons */
+.btn { font: inherit; font-weight: 800; border-radius: 10px; padding: .8rem 1.3rem; border: 2px solid transparent; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.2; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-small { padding: .45rem .8rem; font-size: .88rem; border-radius: 8px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; padding-block: 36px 56px; }
+.hero h1 { font-size: clamp(2rem, 5.6vw, 3.7rem); }
+.hero h1 em { font-style: normal; color: var(--brand); }
+.lead { margin-top: 20px; font-size: 1.1rem; color: var(--muted); max-width: 52ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.facts { display: flex; flex-wrap: wrap; gap: 20px 36px; margin: 40px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
+.facts div { min-width: 0; }
+.facts dt { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.facts dd { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+
+.today { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 22px; }
+.today h2 { font-size: 1.05rem; font-family: var(--font-body); font-weight: 800; letter-spacing: 0; display: flex; align-items: center; gap: 10px; }
+.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.today ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+.today li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.today .time { font-variant-numeric: tabular-nums; font-weight: 800; }
+.today .nm { font-weight: 700; }
+.today .mt { color: var(--muted); font-size: .88rem; }
+.today .none { color: var(--muted); margin-top: 12px; }
+.today .more { display: inline-block; margin-top: 12px; font-weight: 800; }
+
+/* Sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { max-width: 62ch; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(1.6rem, 3.8vw, 2.4rem); }
+.sec-head p { margin-top: 12px; color: var(--muted); }
+
+/* Calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.controls { display: grid; gap: 26px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 10px; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.seg label { position: relative; display: block; min-width: 0; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg .opt { display: block; height: 100%; padding: .75rem .95rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); }
+.seg .opt b { display: block; font-weight: 800; }
+.seg .opt small { display: block; color: var(--muted); font-size: .84rem; }
+.seg input:checked + .opt { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.seg input:checked + .opt small { color: inherit; opacity: .85; }
+.seg input:focus-visible + .opt { outline: 3px solid var(--accent); outline-offset: 2px; }
+.seg input:not(:checked):hover + .opt { border-color: var(--brand); }
+.range-row { display: flex; align-items: center; gap: 16px; }
+.range-row input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); height: 28px; }
+.range-row output { min-width: 3.2ch; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.hint { color: var(--muted); font-size: .88rem; margin-top: 6px; }
+
+.result { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 24px; position: sticky; top: 16px; }
+.result .label { font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.result .total { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.result .per { color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.save { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-fg); font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.save[hidden] { display: none; }
+.lines { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: .94rem; }
+.lines li { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.lines li span:first-child { min-width: 0; color: var(--muted); }
+.lines li span:last-child { white-space: nowrap; font-weight: 700; }
+.result .btn { width: 100%; margin-top: 20px; }
+
+/* Schedule */
+.tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.tab { font: inherit; cursor: pointer; background: var(--surface); color: var(--fg); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 2px; text-align: center; line-height: 1.2; min-width: 0; }
+.tab b { display: block; font-weight: 800; font-size: .9rem; }
+.tab span { display: block; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.tab[aria-pressed="true"] span { color: inherit; opacity: .85; }
+.tab.is-today b::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 4px; vertical-align: middle; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; background: transparent; color: var(--fg); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.day-title { margin-top: 24px; font-weight: 800; font-size: 1.05rem; }
+.rows { list-style: none; margin: 10px 0 0; padding: 0; border-top: 2px solid var(--fg); }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.row .time { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.row .nm { font-weight: 800; }
+.row .mt { color: var(--muted); font-size: .9rem; }
+.row .spots { font-size: .84rem; font-weight: 700; margin-top: 4px; color: var(--muted); }
+.row .spots.low { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-fg); }
+.row.past { opacity: .55; }
+.empty { padding: 28px 0; color: var(--muted); }
+
+/* Trial */
+.trial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+.perks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+.perks li { padding-left: 22px; position: relative; }
+.perks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--accent); }
+.perks b { display: block; }
+.perks span { color: var(--muted); font-size: .94rem; }
+.plan-note { margin-top: 22px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); font-size: .94rem; }
+.plan-note[hidden] { display: none; }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 26px; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 800; font-size: .9rem; }
+.field input[type=text], .field input[type=tel], .field input[type=date], .field select {
+  font: inherit; width: 100%; padding: .72rem .85rem; border-radius: 10px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--fg); min-width: 0;
+}
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--err); }
+.field .err { color: var(--err); font-size: .86rem; font-weight: 700; min-height: 0; }
+.field .err:empty { display: none; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; color: var(--muted); }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.form-actions { margin-top: 22px; }
+.form-actions .btn { width: 100%; }
+.done { display: grid; gap: 14px; }
+.done[hidden], form[hidden] { display: none; }
+.done h3 { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.15; }
+.done dl { margin: 0; display: grid; gap: 10px; }
+.done dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.done dt { color: var(--muted); font-size: .9rem; }
+.done dd { margin: 0; font-weight: 700; }
+.demo-note { color: var(--muted); font-size: .86rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; font-size: .94rem; }
+footer h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 800; }
+footer .small { grid-column: 1 / -1; color: var(--muted); font-size: .84rem; }
+
+@media (max-width: 860px) {
+  .hero, .calc, .trial { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 32px; padding-block: 24px 40px; }
+  .result { position: static; }
+  section { padding-block: 44px; }
+}
+@media (max-width: 520px) {
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 20px; }
+  .row { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 4px 10px; }
+  .done dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top" aria-label="Қарқын фитнес-клубы">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--brand)"/><polyline points="4,20 11,20 14,10 19,27 23,16 25,20 32,20" fill="none" stroke="var(--brand-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Қарқын
+    </a>
+    <nav class="nav" aria-label="Бөлімдер">
+      <a href="#pricing">Абонемент</a>
+      <a href="#schedule">Кесте</a>
+      <a href="#trial">Сынақ сабағы</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Күніне бір сағат — <em>өзіңе</em> арналған уақыт</h1>
+        <p class="lead">Қарқын — тұрмысқа қолайлы фитнес-клуб. Абонемент құнын өзіңіз есептеңіз, кестеден өзіңізге ыңғайлы сабақты таңдаңыз да, алғашқы жаттығуға тегін келіңіз.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#trial">Сынақ сабағына жазылу</a>
+          <a class="btn btn-ghost" href="#pricing">Бағаны есептеу</a>
+        </div>
+        <dl class="facts">
+          <div><dt>06:00–23:00</dt><dd>күн сайын жұмыс істейді</dd></div>
+          <div><dt>1 200 м²</dt><dd>жаттығу залы</dd></div>
+          <div><dt>25+</dt><dd>топтық сабақ аптасына</dd></div>
+        </dl>
+      </div>
+      <aside class="today" aria-live="polite">
+        <h2><span class="pulse"></span><span id="todayTitle">Бүгінгі сабақтар</span></h2>
+        <div id="todayBody"></div>
+      </aside>
+    </div>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <h2>Абонемент калькуляторы</h2>
+        <p>Тарифті, мерзімді және қосымша қызметтерді таңдаңыз. Баға бірден есептеледі.</p>
+      </div>
+      <div class="calc">
+        <div class="controls">
+          <fieldset>
+            <legend>Тариф</legend>
+            <div class="seg">
+              <label><input type="radio" name="plan" value="day" checked><span class="opt"><b>Күндізгі</b><small>09:00–17:00 · 14 000 ₸/ай</small></span></label>
+              <label><input type="radio" name="plan" value="full"><span class="opt"><b>Толық күн</b><small>06:00–23:00 · 19 000 ₸/ай</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Мерзім</legend>
+            <div class="seg">
+              <label><input type="radio" name="term" value="1"><span class="opt"><b>1 ай</b><small>жеңілдіксіз</small></span></label>
+              <label><input type="radio" name="term" value="3"><span class="opt"><b>3 ай</b><small>−8%</small></span></label>
+              <label><input type="radio" name="term" value="6" checked><span class="opt"><b>6 ай</b><small>−15%</small></span></label>
+              <label><input type="radio" name="term" value="12"><span class="opt"><b>12 ай</b><small>−25%</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Қосымша</legend>
+            <div class="seg">
+              <label><input type="checkbox" name="add" value="group"><span class="opt"><b>Топтық сабақтар</b><small>+4 500 ₸/ай · шексіз</small></span></label>
+              <label><input type="checkbox" name="add" value="pool"><span class="opt"><b>Бассейн</b><small>+6 000 ₸/ай</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Жеке жаттықтырушымен жаттығулар</legend>
+            <div class="range-row">
+              <input type="range" id="pt" min="0" max="16" step="1" value="0" aria-label="Жеке жаттығулар саны">
+              <output id="ptOut" for="pt">0</output>
+            </div>
+            <p class="hint">Бір жаттығу — 7 000 ₸. Жеңілдік мерзімге ғана қолданылады.</p>
+          </fieldset>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="label">Жалпы құны</div>
+          <div class="total" id="total">—</div>
+          <div class="per" id="per"></div>
+          <span class="save" id="save" hidden></span>
+          <ul class="lines" id="lines"></ul>
+          <a class="btn btn-primary" id="goTrial" href="#trial">Осы тарифпен сынақ сабағына жазылу</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="sec-head">
+        <h2>Сабақ кестесі</h2>
+        <p>Күнді таңдаңыз, қажет болса бағыт бойынша сүзіңіз. «Жазылу» батырмасы сабақты өтінім формасына қояды.</p>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Апта күндері"></div>
+      <div class="chips" id="chips" role="group" aria-label="Бағыт"></div>
+      <div class="day-title" id="dayTitle"></div>
+      <ul class="rows" id="rows"></ul>
+    </section>
+
+    <section id="trial">
+      <div class="trial">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <h2>Сынақ сабағына жазылу</h2>
+            <p>Алғашқы сабақ тегін. Қалаған сабақты және күнді таңдаңыз.</p>
+          </div>
+          <ul class="perks">
+            <li><b>Залмен танысу</b><span>Жаттықтырушы жабдықтарды көрсетіп, қауіпсіздік ережелерін түсіндіреді.</span></li>
+            <li><b>Өзіңізге сай деңгей</b><span>Бастаушыларға арналған сабақтарды белгі арқылы табасыз.</span></li>
+            <li><b>Не алып келу керек</b><span>Спорт киімі, ауыстыратын аяқ киім және су.</span></li>
+          </ul>
+          <div class="plan-note" id="planNote" hidden></div>
+        </div>
+        <div class="card">
+          <form id="form" novalidate>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Аты-жөніңіз</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Серікқызы">
+                <span class="err" id="nameErr"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (701) 234-56-78">
+                <span class="err" id="phoneErr"></span>
+              </div>
+              <div class="field full">
+                <label for="cls">Сабақ</label>
+                <select id="cls" name="cls"></select>
+              </div>
+              <div class="field">
+                <label for="date">Күні</label>
+                <input type="date" id="date" name="date">
+                <span class="err" id="dateErr"></span>
+              </div>
+              <div class="field">
+                <label for="goal">Мақсатыңыз</label>
+                <select id="goal" name="goal">
+                  <option>Салмақ тастау</option>
+                  <option>Бұлшықет өсіру</option>
+                  <option>Төзімділік пен денсаулық</option>
+                  <option>Икемділік пен қалпына келу</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label class="check" for="consent"><input type="checkbox" id="consent" name="consent"><span>Телефон нөмірімді сынақ сабағын келісу үшін пайдалануға келісемін.</span></label>
+                <span class="err" id="consentErr"></span>
+              </div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Жазылуды растау</button></div>
+          </form>
+          <div class="done" id="done" hidden>
+            <h3>Өтінім қабылданды</h3>
+            <dl id="doneList"></dl>
+            <p class="demo-note">Бұл демо нұсқа: деректер құрылғыңыздан тыс жіберілмейді. Нақты клубта өтінім әкімшіге жіберіледі.</p>
+            <button class="btn btn-ghost" type="button" id="again">Басқа өтінім қосу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><h3>Мекенжай</h3>Алматы қ., Абай даңғылы, 150<br>Бизнес-орталықтың 1-қабаты</div>
+    <div><h3>Жұмыс уақыты</h3>Дс–Жм: 06:00–23:00<br>Сн–Жс: 08:00–22:00</div>
+    <div><h3>Байланыс</h3>+7 (727) 000-00-00<br>hello@qarqyn.example</div>
+    <p class="small">Бағалар, кесте және байланыс деректері — үлгі ретінде жазылған. Нақты клубқа өз мәліметтеріңізді қойыңыз.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- data ---------- */
+  var DAYS = [1, 2, 3, 4, 5, 6, 0];
+  var SHORT = ['Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сн', 'Жс'];
+  var FULL = ['Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі', 'Жексенбі'];
+  var TYPES = { all: 'Барлығы', yoga: 'Йога және пилатес', strength: 'Күш', cardio: 'Кардио', dance: 'Би' };
+  var CLASSES = [
+    { id: 'c1', t: '07:00', n: 'Таңғы йога', type: 'yoga', tr: 'Айгерім', d: 60, lvl: 'Бастаушы', days: [1, 3, 5, 0] },
+    { id: 'c2', t: '09:30', n: 'Функционалды жаттығу', type: 'strength', tr: 'Нұрлан', d: 50, lvl: 'Орташа', days: [1, 2, 4, 6] },
+    { id: 'c3', t: '10:30', n: 'Пилатес', type: 'yoga', tr: 'Сәуле', d: 50, lvl: 'Бастаушы', days: [2, 4, 6] },
+    { id: 'c4', t: '12:30', n: 'Кардио-интервал', type: 'cardio', tr: 'Диас', d: 45, lvl: 'Орташа', days: [1, 2, 3, 4, 5, 0] },
+    { id: 'c5', t: '18:00', n: 'Кардио-бокс', type: 'cardio', tr: 'Ерлан', d: 55, lvl: 'Орташа', days: [2, 4] },
+    { id: 'c6', t: '18:30', n: 'Штанга негіздері', type: 'strength', tr: 'Нұрлан', d: 60, lvl: 'Бастаушы', days: [1, 3, 5] },
+    { id: 'c7', t: '19:45', n: 'Зумба', type: 'dance', tr: 'Мадина', d: 55, lvl: 'Бастаушы', days: [2, 4, 6] },
+    { id: 'c8', t: '20:00', n: 'Кешкі йога', type: 'yoga', tr: 'Айгерім', d: 60, lvl: 'Барлығына', days: [2, 4, 0] },
+    { id: 'c9', t: '19:45', n: 'Хип-хоп', type: 'dance', tr: 'Мадина', d: 55, lvl: 'Орташа', days: [1, 3, 5] },
+    { id: 'c10', t: '11:30', n: 'Топтық күш жаттығуы', type: 'strength', tr: 'Нұрлан', d: 60, lvl: 'Орташа', days: [6, 0] }
+  ];
+  var PLANS = { day: { name: 'Күндізгі', price: 14000 }, full: { name: 'Толық күн', price: 19000 } };
+  var DISC = { 1: 0, 3: 0.08, 6: 0.15, 12: 0.25 };
+  var ADDS = { group: { name: 'Топтық сабақтар', price: 4500 }, pool: { name: 'Бассейн', price: 6000 } };
+  var PT_PRICE = 7000;
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function dkey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function mins(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function byId(id) { for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].id === id) return CLASSES[i]; return null; }
+  function dayLabels(c) { return DAYS.filter(function (d) { return c.days.indexOf(d) > -1; }).map(function (d) { return SHORT[DAYS.indexOf(d)]; }).join(', '); }
+  function spotsFor(c, day) { return 2 + ((c.id.length * 7 + parseInt(c.id.slice(1), 10) * 5 + day * 3) % 11); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function goTo(id) { var t = $(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+
+  var now = new Date();
+  var todayIdx = (now.getDay() + 6) % 7;
+  var weekDates = [];
+  for (var i = 0; i < 7; i++) weekDates.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIdx + i));
+  var nowMins = now.getHours() * 60 + now.getMinutes();
+  var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  function classesOn(dayNum, filter) {
+    return CLASSES.filter(function (c) { return c.days.indexOf(dayNum) > -1 && (!filter || filter === 'all' || c.type === filter); })
+      .sort(function (a, b) { return mins(a.t) - mins(b.t); });
+  }
+
+  /* ---------- calculator ---------- */
+  function calc(s) {
+    var m = s.term, plan = PLANS[s.plan];
+    var base = plan.price * m;
+    var addLines = s.adds.map(function (k) { return { name: ADDS[k].name, amount: ADDS[k].price * m }; });
+    var gross = base + addLines.reduce(function (a, l) { return a + l.amount; }, 0);
+    var disc = Math.round(gross * DISC[m]);
+    var sub = gross - disc;
+    var pt = s.pt * PT_PRICE;
+    return { base: base, addLines: addLines, gross: gross, disc: disc, sub: sub, pt: pt, total: sub + pt, perMonth: Math.round(sub / m), m: m, planName: plan.name, rate: DISC[m] };
+  }
+  function readCalc() {
+    var plan = document.querySelector('input[name=plan]:checked').value;
+    var term = +document.querySelector('input[name=term]:checked').value;
+    var adds = Array.prototype.map.call(document.querySelectorAll('input[name=add]:checked'), function (i) { return i.value; });
+    return { plan: plan, term: term, adds: adds, pt: +$('pt').value };
+  }
+  var lastCalc = null;
+  function renderCalc() {
+    var s = readCalc(), r = calc(s);
+    lastCalc = { s: s, r: r };
+    $('ptOut').textContent = s.pt;
+    $('total').textContent = money(r.total);
+    $('per').textContent = 'Абонемент: ' + money(r.perMonth) + ' / ай';
+    var save = $('save');
+    if (r.disc > 0) { save.hidden = false; save.textContent = 'Үнемдеу: ' + money(r.disc); } else { save.hidden = true; }
+    var ul = $('lines');
+    ul.textContent = '';
+    function line(a, b) { var li = el('li'); li.appendChild(el('span', null, a)); li.appendChild(el('span', null, b)); ul.appendChild(li); }
+    line(r.planName + ' · ' + r.m + ' ай', money(r.base));
+    r.addLines.forEach(function (l) { line(l.name, money(l.amount)); });
+    if (r.disc > 0) line('Мерзім жеңілдігі −' + Math.round(r.rate * 100) + '%', '−' + money(r.disc));
+    if (r.pt > 0) line('Жеке жаттығулар: ' + s.pt + ' × ' + money(PT_PRICE).replace(' ₸', ' ₸'), money(r.pt));
+  }
+  ['plan', 'term', 'add'].forEach(function (n) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=' + n + ']'), function (i) { i.addEventListener('change', renderCalc); });
+  });
+  $('pt').addEventListener('input', renderCalc);
+
+  /* ---------- today panel ---------- */
+  function renderToday() {
+    var dayNum = now.getDay();
+    $('todayTitle').textContent = 'Бүгін, ' + FULL[todayIdx].toLowerCase();
+    var box = $('todayBody');
+    box.textContent = '';
+    var up = classesOn(dayNum).filter(function (c) { return mins(c.t) >= nowMins; }).slice(0, 3);
+    if (!up.length) {
+      box.appendChild(el('p', 'none', 'Бүгінгі сабақтар аяқталды. Ертеңгі кестені қараңыз.'));
+    } else {
+      var ul = el('ul');
+      up.forEach(function (c) {
+        var li = el('li');
+        li.appendChild(el('span', 'time', c.t));
+        var d = el('div');
+        d.appendChild(el('div', 'nm', c.n));
+        d.appendChild(el('div', 'mt', c.tr + ' · ' + c.d + ' мин · ' + c.lvl));
+        li.appendChild(d);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    var a = el('a', 'more', 'Толық кесте →');
+    a.href = '#schedule';
+    box.appendChild(a);
+  }
+
+  /* ---------- schedule ---------- */
+  var selDay = todayIdx, filter = 'all';
+  function renderTabs() {
+    var box = $('tabs');
+    box.textContent = '';
+    DAYS.forEach(function (_, i) {
+      var b = el('button', 'tab' + (i === todayIdx ? ' is-today' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === selDay ? 'true' : 'false');
+      b.setAttribute('aria-label', FULL[i] + ', ' + weekDates[i].getDate());
+      b.appendChild(el('b', null, SHORT[i]));
+      b.appendChild(el('span', null, String(weekDates[i].getDate())));
+      b.addEventListener('click', function () { selDay = i; renderTabs(); renderRows(); });
+      box.appendChild(b);
+    });
+  }
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    Object.keys(TYPES).forEach(function (k) {
+      var b = el('button', 'chip', TYPES[k]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', k === filter ? 'true' : 'false');
+      b.addEventListener('click', function () { filter = k; renderChips(); renderRows(); });
+      box.appendChild(b);
+    });
+  }
+  function renderRows() {
+    var d = weekDates[selDay];
+    $('dayTitle').textContent = FULL[selDay] + ', ' + d.getDate() + '.' + pad(d.getMonth() + 1);
+    var ul = $('rows');
+    ul.textContent = '';
+    var list = classesOn(DAYS[selDay], filter);
+    if (!list.length) {
+      var li0 = el('li', 'empty', 'Бұл күні мұндай сабақ жоқ. Басқа күнді немесе бағытты таңдаңыз.');
+      ul.appendChild(li0);
+      return;
+    }
+    list.forEach(function (c) {
+      var past = selDay === todayIdx && mins(c.t) < nowMins;
+      var spots = spotsFor(c, DAYS[selDay]);
+      var li = el('li', 'row' + (past ? ' past' : ''));
+      li.appendChild(el('span', 'time', c.t));
+      var mid = el('div');
+      mid.appendChild(el('div', 'nm', c.n));
+      mid.appendChild(el('div', 'mt', c.tr + ' · ' + c.d + ' мин · ' + c.lvl));
+      mid.appendChild(el('div', 'spots' + (spots <= 3 ? ' low' : ''), past ? 'Сабақ басталды' : (spots <= 3 ? 'Аз орын қалды: ' + spots : 'Бос орын: ' + spots)));
+      li.appendChild(mid);
+      var b = el('button', 'btn btn-ghost btn-small', past ? 'Өтті' : 'Жазылу');
+      b.type = 'button';
+      b.disabled = past;
+      b.addEventListener('click', function () { book(c); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- trial form ---------- */
+  var sel = $('cls');
+  (function fillSelect() {
+    var o = el('option', null, 'Кез келген бастаушыларға арналған сабақ');
+    o.value = 'any';
+    sel.appendChild(o);
+    CLASSES.slice().sort(function (a, b) { return mins(a.t) - mins(b.t); }).forEach(function (c) {
+      var op = el('option', null, c.n + ' · ' + c.t + ' · ' + dayLabels(c));
+      op.value = c.id;
+      sel.appendChild(op);
+    });
+  })();
+  $('date').min = dkey(todayStart);
+  $('date').value = dkey(new Date(todayStart.getFullYear(), todayStart.getMonth(), todayStart.getDate() + 1));
+
+  function setErr(inputId, errId, msg) {
+    var i = $(inputId);
+    $(errId).textContent = msg || '';
+    if (i) { if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
+    return !msg;
+  }
+  function dateMsg() {
+    var v = $('date').value;
+    if (!v) return 'Күнді таңдаңыз.';
+    var d = new Date(v + 'T00:00:00');
+    if (isNaN(d.getTime())) return 'Күнді дұрыс енгізіңіз.';
+    if (d < todayStart) return 'Өткен күнді таңдауға болмайды.';
+    var c = byId(sel.value);
+    if (c && c.days.indexOf(d.getDay()) === -1) return 'Бұл сабақ мына күндері өтеді: ' + dayLabels(c) + '.';
+    if (c && dkey(d) === dkey(todayStart) && mins(c.t) < nowMins) return 'Бүгінгі сабақ басталып кетті. Басқа күнді таңдаңыз.';
+    return '';
+  }
+  function book(c) {
+    sel.value = c.id;
+    var d = weekDates[selDay];
+    if (d < todayStart) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+    $('date').value = dkey(d);
+    showForm();
+    setErr('date', 'dateErr', dateMsg());
+    goTo('trial');
+    setTimeout(function () { try { $('name').focus({ preventScroll: true }); } catch (e) { $('name').focus(); } }, reduce ? 0 : 450);
+  }
+  sel.addEventListener('change', function () { setErr('date', 'dateErr', dateMsg()); });
+  $('date').addEventListener('change', function () { setErr('date', 'dateErr', dateMsg()); });
+
+  function phoneDigits() {
+    var d = $('phone').value.replace(/\D/g, '');
+    if (d.length > 10 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  $('phone').addEventListener('input', function () {
+    var d = phoneDigits(), out = '';
+    if (d.length) out = '+7 (' + d.slice(0, 3);
+    if (d.length >= 3) out += ') ' + d.slice(3, 6);
+    if (d.length >= 6) out += '-' + d.slice(6, 8);
+    if (d.length >= 8) out += '-' + d.slice(8, 10);
+    $('phone').value = out;
+  });
+
+  function showForm() { $('form').hidden = false; $('done').hidden = true; }
+  $('again').addEventListener('click', function () { showForm(); $('name').value = ''; $('consent').checked = false; $('name').focus(); });
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('name').value.trim();
+    var ok = true;
+    ok = setErr('name', 'nameErr', name.length < 2 ? 'Аты-жөніңізді жазыңыз.' : '') && ok;
+    ok = setErr('phone', 'phoneErr', phoneDigits().length !== 10 ? 'Телефонды толық енгізіңіз: 10 сан.' : '') && ok;
+    ok = setErr('date', 'dateErr', dateMsg()) && ok;
+    ok = setErr('consent', 'consentErr', $('consent').checked ? '' : 'Жалғастыру үшін келісім қажет.') && ok;
+    if (!ok) {
+      var first = document.querySelector('#form [aria-invalid="true"]');
+      if (first) first.focus();
+      return;
+    }
+    var c = byId(sel.value);
+    var d = new Date($('date').value + 'T00:00:00');
+    var list = $('doneList');
+    list.textContent = '';
+    function row(k, v) { var w = el('div'); w.appendChild(el('dt', null, k)); w.appendChild(el('dd', null, v)); list.appendChild(w); }
+    row('Аты-жөні', name);
+    row('Телефон', $('phone').value);
+    row('Сабақ', c ? c.n + ' · ' + c.t + ' · ' + c.tr : 'Бастаушыларға арналған кез келген сабақ');
+    row('Күні', FULL[(d.getDay() + 6) % 7] + ', ' + d.getDate() + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear());
+    row('Мақсат', $('goal').value);
+    if (planChosen) row('Тариф', planChosen);
+    $('form').hidden = true;
+    $('done').hidden = false;
+    $('done').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  ['name', 'phone', 'consent'].forEach(function (id) {
+    $(id).addEventListener('input', function () { setErr(id, id + 'Err', ''); });
+    $(id).addEventListener('change', function () { if (id === 'consent') setErr(id, id + 'Err', ''); });
+  });
+
+  var planChosen = '';
+  $('goTrial').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (lastCalc) {
+      var r = lastCalc.r;
+      planChosen = r.planName + ' · ' + r.m + ' ай · ' + money(r.total);
+      var note = $('planNote');
+      note.hidden = false;
+      note.textContent = 'Таңдалған абонемент: ' + planChosen;
+    }
+    showForm();
+    goTo('trial');
+  });
+
+  /* smooth in-page links */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
+    if (a.id === 'goTrial') return;
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (id && $(id)) { e.preventDefault(); goTo(id); }
+    });
+  });
+
+  /* ---------- init ---------- */
+  renderCalc();
+  renderToday();
+  renderTabs();
+  renderChips();
+  renderRows();
+})();
+</script>
+
+</body></html>
